@@ -294,7 +294,7 @@ html{scroll-padding-top:64px}
   <h2>Một buổi trò chuyện diễn ra thế nào?</h2>
   <p class="intro">Không phải khóa học, không bán dịch vụ, cũng không có công thức chung nào ở đây.</p>
   <ol class="steps">
-    <li><h3>Chọn giờ</h3><p>Chọn một khung giờ trống sáng thứ Bảy trên Calendly.</p></li>
+    <li><h3>Chọn giờ</h3><p>Chọn một khung giờ trống sáng thứ Bảy trên Calendly, rồi bấm xác nhận trong email trong 24 giờ để giữ chỗ.</p></li>
     <li><h3>Trò chuyện 45 phút</h3><p>Đi thẳng vào câu chuyện của bạn: điều bạn đang vướng hoặc chưa biết hỏi ai.</p></li>
     <li><h3>Sau buổi</h3><p>Mình gửi lại vài dòng tóm tắt kèm một việc nhỏ bạn có thể thử tiếp.</p></li>
   </ol>
@@ -338,9 +338,10 @@ html{scroll-padding-top:64px}
 <footer><div class="wrap"><span>DataCounselling. Những ghi chép nhỏ về chuyện làm data.</span><a data-in href="#">LinkedIn của Hiếu</a></div></footer>
 
 <script>
-/* Dán link của bạn vào hai dòng dưới đây */
+/* Dán link của bạn vào ba dòng dưới đây */
 const CALENDLY = 'https://calendly.com/hieulam1312/1-1';
-const LINKEDIN = '';
+const LINKEDIN = 'https://www.linkedin.com/in/lamhieu1312/';
+const UMAMI_ID = 'c4de1200-a75c-404e-89fe-21459da0110e';  // Website ID lấy trong Umami; để trống thì không đo gì
 
 const result = document.getElementById('result');
 const boxes = [...document.querySelectorAll('#fit input')];
@@ -466,6 +467,39 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     requestAnimationFrame(frame);
   });
 }
+
+/* Đo ẩn danh bằng Umami: không cookie, không gửi lựa chọn hay chữ người xem gõ */
+if (UMAMI_ID) {
+  const queue = [];
+  const track = (name, data) => window.umami ? umami.track(name, data) : queue.push([name, data]);
+  const s = document.createElement('script');
+  s.src = 'https://cloud.umami.is/script.js';
+  s.dataset.websiteId = UMAMI_ID;
+  s.dataset.excludeHash = 'true';
+  s.dataset.doNotTrack = 'true';
+  s.onload = () => queue.splice(0).forEach(([n, d]) => umami.track(n, d));
+  document.head.appendChild(s);
+
+  const seen = new IntersectionObserver(list => list.forEach(x => {
+    if (!x.isIntersecting) return;
+    track('xem-' + x.target.id);
+    seen.unobserve(x.target);
+  }), { rootMargin: '0px 0px -25% 0px' });
+  document.querySelectorAll('section[id]').forEach(el => seen.observe(el));
+
+  form.addEventListener('change', () => track('quiz-bat-dau'), { once: true });
+  next.addEventListener('click', () => { if (step === 2) track('quiz-xong'); });
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-cal], [data-in], a[href*="substack.com"]');
+    if (!el) return;
+    const name = el.matches('[data-cal]') ? 'bam-calendly' : el.matches('[data-in]') ? 'bam-linkedin' : 'bam-substack';
+    track(name, { muc: el.closest('section')?.id || 'ngoai-muc' });
+  });
+
+  document.querySelector('footer span').append(' Trang đếm lượt xem và lượt bấm ẩn danh, không dùng cookie.');
+}
+
 </script>
 </body>
 </html>
