@@ -201,6 +201,8 @@ html{scroll-padding-top:64px}
 .journey i.to.arrived{animation:hop .6s ease-out}
 @keyframes hop{35%{translate:0 -10px}65%{translate:0 0}82%{translate:0 -3px}}
 </style>
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </head>
 <body>
 <a class="skip" href="#main">Đến nội dung chính</a>
@@ -402,6 +404,8 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   const el = cal || li;
   const url = cal ? CALENDLY : LINKEDIN;
+  /* Calendly mở dạng pop-up; nếu widget bị chặn hoặc chưa tải xong thì mở tab mới */
+  if (cal && url && window.Calendly) return void Calendly.initPopupWidget({ url });
   if (url) return void window.open(url, '_blank', 'noopener');
   const box = el.parentElement;
   if (!box.querySelector('.status-note')) {
@@ -495,6 +499,11 @@ if (UMAMI_ID) {
     if (!el) return;
     const name = el.matches('[data-cal]') ? 'bam-calendly' : el.matches('[data-in]') ? 'bam-linkedin' : 'bam-substack';
     track(name, { muc: el.closest('section')?.id || 'ngoai-muc' });
+  });
+
+  /* Calendly báo khi đặt lịch xong trong pop-up; chỉ đếm, không gửi thông tin người đặt */
+  addEventListener('message', e => {
+    if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') track('dat-lich-xong');
   });
 
   document.querySelector('footer span').append(' Trang đếm lượt xem và lượt bấm ẩn danh, không dùng cookie.');
