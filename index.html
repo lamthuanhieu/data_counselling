@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DataCounselling · Trò chuyện 1:1 về ngã rẽ Data</title>
-  <meta name="description" content="45 phút trò chuyện 1:1 với Hiếu, sáng thứ Bảy, từ tháng 1 đến hết tháng 3/2027. Dành cho dân Tâm lý muốn thử sức với Data và người đi làm 1-2 năm muốn chuyển hướng.">
+  <meta name="description" content="45 phút trò chuyện 1:1 với Hiếu, sáng thứ Bảy, từ tháng 1 đến hết tháng 3/2027. Dành cho dân Tâm lý muốn thử sức với Data và người đi làm 1–2 năm muốn chuyển hướng.">
   <meta name="theme-color" content="#1E2B47">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
@@ -224,9 +224,52 @@
   .journey i.to.arrived{animation:hop .6s ease-out}
   @keyframes hop{35%{translate:0 -10px}65%{translate:0 0}82%{translate:0 -3px}}
   </style>
-  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
-  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-  </head>
+  <style>
+  #bk{width:min(520px,94vw);max-height:92vh;box-sizing:border-box;padding:26px;border:1px solid #ffffff33;border-radius:28px;background:linear-gradient(#0d456a,#06233d);color:#fff;font:14px/1.6 'JetBrains Mono',monospace}
+  #bk::backdrop{background:#02131fd9}
+  #bk h2,#bk h3{font-family:'Dancing Script',cursive;font-size:42px;margin:0 0 10px}
+  #bk .x{float:right;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:24px;cursor:pointer}
+  #bk label{display:block;margin-bottom:14px;font-weight:700}
+  #bk :is(input:not([type=radio]),textarea){display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;font:inherit;color:#fff;background:#ffffff12;border:1px solid #ffffff55;border-radius:12px}
+  #bk :is(input,textarea):focus-visible{outline:3px solid #ffd166}
+  #bk .box{background:#ffffff14;border-radius:14px;padding:12px 14px;margin:12px 0}
+  #bk .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  #bk .box .row2+.row2{border-top:1px solid #ffffff22;margin-top:8px;padding-top:8px}
+  #bk progress{width:100%;height:10px;accent-color:#f2624a}
+  #bk .times{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+  #bk .times label{margin:0;position:relative}
+  #bk .times input{position:absolute;opacity:0}
+  #bk .times span{display:block;padding:8px 16px;border:1px solid #ffffff66;border-radius:99px;cursor:pointer}
+  #bk .times :checked+span{background:#ffd166;color:#06233d;border-color:#ffd166}
+  #bk .times :focus-visible+span{outline:3px solid #fff}
+  #bk .times :disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+  #bk .go{width:100%;padding:15px;border:0;border-radius:99px;background:#f2624a;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer}
+  #bk .code{display:table;margin:0 auto 12px;padding:4px 18px;border-radius:10px;background:#fff;color:#06233d;font-size:26px;font-weight:700;rotate:-2deg}
+  #bk .copy{border:1px solid #ffffff88;border-radius:99px;background:none;color:#fff;cursor:pointer;margin-left:8px}
+  #bk img{display:block;width:min(260px,100%);margin:0 auto;border-radius:16px;background:#fff}
+  #bk{padding:20px}
+  #bk h2,#bk h3{font-size:32px;line-height:1.3;margin:0 0 4px}
+  #bk label{margin-bottom:8px}
+  #bk :is(input:not([type=radio])){padding:8px 10px;margin-top:2px}
+  #bk .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #bk .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  #bk .times span{padding:6px 2px;border-radius:12px;text-align:center;line-height:1.35}
+  #bk .times small{display:block;font-size:11px}
+  #bk .go{padding:11px;margin-top:4px}
+  #bk .box{padding:8px 12px;margin:8px 0}
+  #bk img{width:min(200px,100%)}
+  #bk p{margin:6px 0}
+  #bk .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+  #bk .opts label{margin:0;position:relative;font-weight:400}
+  #bk .opts input[type=radio]{position:absolute;opacity:0}
+  #bk .opts span{display:block;padding:4px 12px;border:1px solid #ffffff66;border-radius:99px;cursor:pointer}
+  #bk .opts :checked+span{background:#ffd166;color:#06233d;border-color:#ffd166}
+  #bk .opts :focus-visible+span{outline:3px solid #fff}
+  #bk .opts input[name=other]{display:none}
+  #bk .opts:has([value="Khác"]:checked) input[name=other]{display:block}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=JetBrains+Mono:wght@400;700&display=swap">
+</head>
   <body>
   <a class="skip" href="#main">Đến nội dung chính</a>
 
@@ -251,7 +294,8 @@
         <h1>Muốn thử xem mình có hợp với Data?</h1>
         <p class="lead">Mình là Hiếu, dân tay ngang làm Data từ 2020 và học thêm cử nhân Tâm lý.</p>
         <p>Sáng thứ Bảy, mình trò chuyện 1:1 với bạn học Tâm lý, hoặc đã đi làm 1–2 năm trái ngành, đang muốn rẽ sang dữ liệu.</p>
-        <div class="row">
+        <div id="hero-status" class="slot-badge" role="status" style="margin:14px 0 0">Đang kiểm tra lịch trống...</div>
+        <div class="row" style="margin-top:12px">
           <button type="button" class="btn" data-cal>Chọn giờ hẹn</button>
           <a class="btn ghost" href="#phu-hop">Xem mình có hợp không</a>
         </div>
@@ -259,8 +303,8 @@
 <dl class="facts">
   <div><dt>Thời gian</dt><dd>Sáng thứ Bảy, tháng 1–3/2027</dd></div>
   <div><dt>Hình thức</dt><dd>1:1 qua Google Meet, 45 phút</dd></div>
-  <div><dt>Số chỗ</dt><dd id="slot-fact">1 buổi mỗi tuần (mở theo tháng)</dd></div>
-  <div style="grid-column:1/-1"><dt>Chi phí</dt><dd>8 suất đầu: 100.000đ/buổi<br>Từ suất thứ 9: 300.000đ/buổi<br><small style="font-weight:400">Phí không hoàn lại, bạn đổi lịch được nếu báo trước 24 giờ. Mình huỷ thì hoàn đủ.</small></dd></div>
+  <div><dt>Số chỗ</dt><dd id="slot-fact">1–2 buổi mỗi sáng thứ Bảy (mở theo tháng)</dd></div>
+  <div style="grid-column:1/-1"><dt>Chi phí</dt><dd>Đợt mời trải nghiệm<br>Buổi tháng 1: 100.000đ (phí cam kết)<br>Buổi tháng 2 và 3: 300.000đ/buổi<br><small style="font-weight:400">Từ tháng 4 mức phí sẽ khác. Phí không hoàn lại, bạn được đổi lịch nếu báo trước 24 giờ, còn mình huỷ thì hoàn đủ.</small></dd></div>
 </dl>
     </div>
   </div>
@@ -306,7 +350,7 @@
         <fieldset data-step="0">
           <legend>Nghe câu nào giống bạn? Chọn mấy câu cũng được.</legend>
           <label class="opt"><input type="checkbox" data-fit="Mình học Tâm lý, có thể nối nền tảng này sang việc Data như thế nào?"><span>Học Tâm lý (chính quy hoặc VB2), muốn thử xem ngã Data có hợp không</span></label>
-          <label class="opt"><input type="checkbox" data-fit="Mình nên bắt đầu từ đâu, với xuất phát điểm hiện tại?"><span>Đã đi làm 1-2 năm, muốn qua Data mà chưa biết bắt đầu từ đâu</span></label>
+          <label class="opt"><input type="checkbox" data-fit="Mình nên bắt đầu từ đâu, với xuất phát điểm hiện tại?"><span>Đã đi làm 1–2 năm, muốn qua Data mà chưa biết bắt đầu từ đâu</span></label>
           <label class="opt"><input type="checkbox" data-fit="Với những gì đã tự học, mình đang đứng ở đâu?"><span>Tự học cũng lâu rồi, không biết mình tới đâu</span></label>
           <label class="opt"><input type="checkbox" data-fit="Trong các công cụ được khuyên, cái nào cần lúc này?"><span>Ngợp quá, ai cũng bảo học thêm cái này cái kia</span></label>
           <label class="opt"><input type="checkbox" id="other"><span>Chuyện của mình hơi khác</span></label>
@@ -332,7 +376,7 @@
     <h2>Một buổi trò chuyện diễn ra thế nào?</h2>
     <p class="intro">Không có giáo trình hay công thức chung nào ở đây, buổi trò chuyện đi thẳng vào câu chuyện của bạn.</p>
     <ol class="steps">
-      <li><h3>Chọn giờ hoặc vào danh sách chờ</h3><p>Mình mở lịch theo từng tháng. Nếu còn chỗ, bạn đặt trực tiếp trên Calendly. Nếu đã kín lịch, bạn để lại email để nhận thư mời riêng cuối tháng.</p></li>
+      <li><h3>Chọn giờ hoặc vào danh sách chờ</h3><p>Mình mở lịch theo từng tháng. Nếu còn chỗ, bạn chọn giờ, chuyển khoản qua mã QR và nhận email xác nhận kèm link Google Meet. Nếu đã kín lịch, bạn để lại email để nhận thư mời riêng cuối tháng.</p></li>
       <li><h3>Trò chuyện 45 phút</h3><p>Đi thẳng vào câu chuyện của bạn: điều bạn đang vướng hoặc chưa biết hỏi ai.</p></li>
       <li><h3>Sau buổi</h3><p>Mình gửi lại vài dòng tóm tắt kèm một bài tập nhỏ để bạn tự thử sức xem mình có hợp không.</p></li>
     </ol>
@@ -383,9 +427,9 @@
         <input type="email" name="email" id="wl-email" placeholder="Email của bạn" required aria-label="Email của bạn">
         <select name="group" id="wl-group" required aria-label="Nền tảng hiện tại của bạn">
           <option value="">Bạn đang ở nhóm nào?</option>
-          <option value="VB2 Tam ly">Học / tốt nghiệp VB2 Tâm lý</option>
-          <option value="Tam ly chinh quy">Sinh viên / tốt nghiệp Tâm lý</option>
-          <option value="Di lam 1-2 nam">Đã đi làm 1-2 năm (ngành khác)</option>
+          <option value="Học / tốt nghiệp VB2 Tâm lý">Học / tốt nghiệp VB2 Tâm lý</option>
+          <option value="Sinh viên / tốt nghiệp Tâm lý">Sinh viên / tốt nghiệp Tâm lý</option>
+          <option value="Đã đi làm 1–2 năm, trái ngành">Đã đi làm 1–2 năm, trái ngành</option><option value="Khác">Khác</option>
         </select>
       </div>
       <div class="mail-actions">
@@ -396,14 +440,15 @@
   </div></section>
   </main>
 
-  <footer><div class="wrap"><span>DataCounselling. Những ghi chép nhỏ về chuyện làm data.</span><a data-in href="#">LinkedIn của Hiếu</a></div></footer>
+  <footer><div class="wrap"><span>DataCounselling. Những ghi chép nhỏ về chuyện làm Data.</span><a data-in href="#">LinkedIn của Hiếu</a></div></footer>
 
   <script>
   /* Dán link của bạn vào các dòng dưới đây */
-  const CALENDLY = 'https://calendly.com/hieu-datacounselling/1-1';
+  const BOOKING_URL = 'https://script.google.com/macros/s/AKfycbyYUHcxfMb5UP3WgM9ZXpZJVd4QKvpDOn-_Ng4YbZf5uQ8lLjzz9ETLeBXoLZTmArYi0A/exec'; // Dán link Web App Google Apps Script vào đây (https://script.google.com/macros/s/.../exec)
   const LINKEDIN = 'https://www.linkedin.com/in/lamhieu1312/';
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyYUHcxfMb5UP3WgM9ZXpZJVd4QKvpDOn-_Ng4YbZf5uQ8lLjzz9ETLeBXoLZTmArYi0A/exec'; // Dán link Web App Google Apps Script vào đây (https://script.google.com/macros/s/.../exec)
   const UMAMI_ID = 'c4de1200-a75c-404e-89fe-21459da0110e';   // Website ID lấy trong Umami; để trống thì không đo gì
+
 
   let isFull = false;
 
@@ -423,31 +468,27 @@
   }
 
   /* 1. Đọc số phiên còn lại của tháng từ Google Sheet (tab Config) */
+  const heroStatus = document.getElementById('hero-status');
   if (SCRIPT_URL) {
     fetch(SCRIPT_URL)
       .then(r => r.json())
       .then(data => {
         const left = Number(data.slots_left);
-        const month = data.month_label || 'Tháng này';
-        if (Number.isNaN(left)) return;
-        if (left > 0) {
-          slotFact.textContent = `${month}: còn ${left} buổi`;
-          slotBadge.textContent = `${month}: còn ${left} buổi 1:1`;
-          slotBadge.hidden = false;
-        } else {
-          isFull = true;
-          slotFact.textContent = `${month}: đã kín lịch (mở danh sách chờ)`;
-          slotBadge.textContent = `${month}: đã kín lịch 1:1`;
-          slotBadge.hidden = false;
-          document.getElementById('wl-title').textContent = `${month} đã kín lịch 1:1`;
-          document.querySelectorAll('[data-cal]').forEach(b => b.textContent = 'Vào danh sách chờ');
-          endActions.hidden = true;
+        const month = data.month_label;
+        if (Number.isNaN(left)) { heroStatus.hidden = true; return; }
+        isFull = left <= 0;
+        const text = isFull ? 'Hiện chưa có giờ trống' : `Còn ${left} giờ trống trong ${month.toLowerCase()}`;
+        heroStatus.textContent = slotBadge.textContent = text;
+        slotBadge.hidden = false;
+        if (isFull) {
+          slotFact.textContent = 'Chưa có giờ trống (mở danh sách chờ)';
+          document.querySelectorAll('[data-cal]').forEach(b => b.textContent = 'Đăng ký danh sách chờ ưu tiên');
           toggleWaitlist.hidden = true;
           waitlistForm.hidden = false;
         }
       })
-      .catch(() => { /* Dự phòng nếu lỗi mạng: vẫn mở nút Calendly bình thường */ });
-  }
+      .catch(() => { heroStatus.hidden = true; }); // lỗi mạng: giữ nút Chọn giờ hẹn
+  } else heroStatus.hidden = true;
 
   /* 2. Hàm gửi email chung về Google Apps Script */
   async function submitEmailForm(formEl, source, noteText) {
@@ -465,15 +506,14 @@
     msg.textContent = 'Đang gửi...';
 
     try {
-      await fetch(SCRIPT_URL, {
+      const res = await (await fetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({ source, email, group, note: noteText || '' })
-      });
+      })).json();
+      if (res.error) { msg.textContent = res.error; return; }
       formEl.reset();
-      const isPsych = group === 'VB2 Tam ly' || group === 'Tam ly chinh quy';
-      msg.textContent = source === 'khao-sat'
-        ? (isPsych ? 'Đã ghi nhận. Mình đã gửi ghi chép Tâm lý x Data và gợi ý qua email cho bạn.' : 'Đã ghi nhận. Mình đã gửi gợi ý qua email cho bạn.')
-        : (isPsych ? 'Đã lưu. Mình vừa gửi bạn ghi chép Tâm lý x Data và sẽ ưu tiên mời lịch tháng sau.' : 'Đã lưu. Cuối tháng mình sẽ gửi email mời bạn chọn lịch trước.');
+      const isPsych = group.includes('Tâm lý');
+      msg.textContent = res.seen ? 'Email này đã có trong danh sách rồi.' : 'Đã lưu. Bạn kiểm tra email nhé (xem cả mục Spam).';
       if (window.umami) umami.track('gui-email-' + source);
     } catch (err) {
       msg.textContent = 'Có lỗi nhỏ khi gửi, bạn thử lại giúp mình nhé.';
@@ -493,12 +533,12 @@
   });
 
   document.getElementById('go-psych').addEventListener('click', () => {
-    openWaitlist('VB2 Tam ly');
+    openWaitlist('Học / tốt nghiệp VB2 Tâm lý');
   });
 
   /* 3. Khảo sát độ phù hợp + ô gom email ở kết quả */
   function getCtaHtml() {
-    const label = isFull ? 'Vào danh sách chờ' : 'Chọn giờ hẹn';
+    const label = isFull ? 'Đăng ký danh sách chờ ưu tiên' : 'Chọn giờ hẹn';
     return `<div class="row"><button type="button" class="btn" data-cal>${label}</button><button type="button" class="btn ghost" data-again>Làm lại</button></div>`;
   }
 
@@ -511,9 +551,9 @@
           <input type="email" name="email" placeholder="Email của bạn" required aria-label="Email của bạn">
           <select name="group" required aria-label="Nền tảng hiện tại của bạn">
             <option value="">Bạn đang ở nhóm nào?</option>
-            <option value="VB2 Tam ly"${defaultGroup === 'VB2 Tam ly' ? ' selected' : ''}>Học / tốt nghiệp VB2 Tâm lý</option>
-            <option value="Tam ly chinh quy">Sinh viên / tốt nghiệp Tâm lý</option>
-            <option value="Di lam 1-2 nam">Đã đi làm 1-2 năm (ngành khác)</option>
+            <option value="Học / tốt nghiệp VB2 Tâm lý"${defaultGroup === 'Học / tốt nghiệp VB2 Tâm lý' ? ' selected' : ''}>Học / tốt nghiệp VB2 Tâm lý</option>
+            <option value="Sinh viên / tốt nghiệp Tâm lý">Sinh viên / tốt nghiệp Tâm lý</option>
+            <option value="Đã đi làm 1–2 năm, trái ngành">Đã đi làm 1–2 năm, trái ngành</option><option value="Khác">Khác</option>
           </select>
         </div>
         <div class="mail-actions">
@@ -531,7 +571,7 @@
     if (other) yes.push('Chuyện của mình hơi khác, mình kể bạn nghe.');
 
     const questions = '<p>Câu hỏi bạn có thể mang đến buổi:</p><ul>' + yes.map(q => `<li>${q}</li>`).join('') + '</ul>';
-    const emailBlock = getQuizEmailHtml(pickedPsych ? 'VB2 Tam ly' : '');
+    const emailBlock = getQuizEmailHtml(pickedPsych ? 'Học / tốt nghiệp VB2 Tâm lý' : '');
 
     if (yes.length && !no.length) {
       result.innerHTML = '<h3>' + (other && yes.length === 1 ? 'Cứ kể, mình cùng xem' : 'Buổi này hợp với bạn') + '</h3>' + questions + getCtaHtml() + emailBlock;
@@ -593,8 +633,8 @@
     e.preventDefault();
     if (cal && isFull) return openWaitlist('');
     const el = cal || li;
-    const url = cal ? CALENDLY : LINKEDIN;
-    if (cal && url && window.Calendly) return void Calendly.initPopupWidget({ url });
+    if (cal && (BOOKING_URL || location.protocol === 'file:')) return openBooking();
+    const url = cal ? '' : LINKEDIN;
     if (url) return void window.open(url, '_blank', 'noopener');
     const box = el.parentElement;
     if (!box.querySelector('.status-note')) {
@@ -685,16 +725,98 @@
     document.addEventListener('click', e => {
       const el = e.target.closest('[data-cal], [data-in], a[href*="substack.com"]');
       if (!el) return;
-      const name = el.matches('[data-cal]') ? 'bam-calendly' : el.matches('[data-in]') ? 'bam-linkedin' : 'bam-substack';
+      const name = el.matches('[data-cal]') ? 'bam-chon-gio' : el.matches('[data-in]') ? 'bam-linkedin' : 'bam-substack';
       track(name, { muc: el.closest('section')?.id || 'ngoai-muc' });
     });
 
-    addEventListener('message', e => {
-      if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') track('dat-lich-xong');
-    });
 
     document.querySelector('footer span').append(' Trang đếm lượt xem và lượt bấm ẩn danh, không dùng cookie.');
   }
   </script>
-  </body>
+  <dialog id="bk" aria-label="Đặt buổi 1:1">
+  <button type="button" class="x" aria-label="Đóng">×</button>
+  <form id="bk-form">
+    <h2>Trò chuyện 1:1</h2>
+    <div id="bk-info"></div>
+    <div id="bk-slots"></div>
+    <label>Họ và tên<input name="name" required autocomplete="name"></label>
+    <label>Email (để nhận xác nhận và link Google Meet)<input name="email" type="email" required autocomplete="email"></label>
+    <b>Nền tảng hiện tại của bạn?</b>
+    <div class="opts"><label><input type="radio" name="group" value="Học / tốt nghiệp VB2 Tâm lý" required><span>Học / tốt nghiệp VB2 Tâm lý</span></label><label><input type="radio" name="group" value="Sinh viên / tốt nghiệp Tâm lý" required><span>Sinh viên / tốt nghiệp Tâm lý</span></label><label><input type="radio" name="group" value="Đã đi làm 1–2 năm, chưa có nền tảng công nghệ" required><span>Đã đi làm 1–2 năm, chưa có nền tảng công nghệ</span></label><label><input type="radio" name="group" value="Khác"><span>Khác</span></label>
+      <input name="other" aria-label="Nền tảng khác" placeholder="Bạn ghi rõ nhé"></div>
+    <label>Bạn đang vướng ở điểm nào nhất khi tìm hiểu Data?<textarea name="note" rows="2"></textarea></label>
+    <p>Phí đợt mời trải nghiệm: buổi hẹn tháng 1 là 100.000đ (phí cam kết), tháng 2 và 3 là 300.000đ/buổi. Từ tháng 4 mức phí sẽ khác. Phí không hoàn lại, bạn được đổi lịch nếu báo trước 24 giờ, còn mình huỷ thì hoàn đủ.</p>
+    <button class="go" type="submit">Xác nhận đăng ký</button>
+  </form>
+  <div id="bk-pay" hidden></div>
+  <p id="bk-msg" role="status"></p>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const bk = $('bk'), bkForm = $('bk-form'), pay = $('bk-pay'), msg = $('bk-msg');
+  const demo = !BOOKING_URL && location.protocol === 'file:'; // mở file trên máy để xem thử
+  const esc = v => String(v).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const bkLine = (k, v, copy) => `<div class="row2"><span>${k}</span><span><b>${esc(v)}</b>${copy ? `<button type="button" class="copy" data-copy="${esc(v)}">Chép</button>` : ''}</span></div>`;
+  let timer, fee = 0;
+
+  async function loadSlots() {
+    const d = demo ? { minutes: 45, slots: [
+      { id: 1, label: '09/01/2027 09:00', fee: 100000, free: true }, { id: 2, label: '09/01/2027 10:00', fee: 100000, free: false },
+      { id: 3, label: '16/01/2027 09:00', fee: 100000, free: true }] } : await (await fetch(BOOKING_URL)).json();
+        const open = d.slots.filter(x => x.free);
+    const month = open[0]?.label.slice(3, 10); // tháng gần nhất còn giờ
+    const list = open.filter(x => x.label.slice(3, 10) === month).slice(0, 10);
+    fee = list[0]?.fee || 0; // cùng tháng thì cùng giá
+    $('bk-info').innerHTML = `${d.minutes} phút, ${fee ? `phí <b>${fee.toLocaleString('vi-VN')}đ</b>` : 'online qua Google Meet'}`;
+    $('bk-slots').innerHTML = list.length ? `<b>Còn ${list.length} giờ trống trong tháng ${month.slice(0, 2)}</b><div class="times">` + list.map(x => {
+      const [day, time] = x.label.split(' '), [dd, mm, yy] = day.split('/');
+      const wd = new Date(yy, mm - 1, dd).toLocaleDateString('vi-VN', { weekday: 'short' });
+      return `<label><input type="radio" name="slot" value="${x.id}" data-when="${wd} ${day}, ${time}" required><span><small>${wd} ${dd}/${mm}</small><b>${time}</b></span></label>`;
+    }).join('') + '</div>' : '';
+    msg.textContent = demo ? 'Bản xem thử, dữ liệu mẫu.' : list.length ? '' : 'Chưa có giờ trống, bạn quay lại sau nhé.';
+    bk.querySelector('.go').disabled = !list.length;
+  }
+
+  function openBooking() {
+    clearInterval(timer);
+    bkForm.reset(); bkForm.hidden = false; pay.hidden = true;
+    $('bk-slots').innerHTML = ''; msg.textContent = 'Đang tải lịch...';
+    bk.showModal();
+    loadSlots().catch(() => msg.textContent = 'Chưa tải được lịch, bạn đóng rồi mở lại nhé.');
+  }
+
+  bkForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = bkForm.querySelector('.go'), data = Object.fromEntries(new FormData(bkForm));
+    let when = bkForm.querySelector('[name=slot]:checked').dataset.when;
+    btn.disabled = true; msg.textContent = 'Đang giữ chỗ...';
+    try {
+      const d = demo ? { code: 'DC481260', bank: 'TPBank', account: '0000000000', owner: 'TEN CHU TK', fee, until: '(mẫu)' }
+        : await (await fetch(BOOKING_URL, { method: 'POST', body: JSON.stringify(data) })).json();
+      if (d.error) { await loadSlots(); msg.textContent = d.error; return; }
+      if (d.resumed) when = d.when;
+      pay.innerHTML = `${d.resumed ? `<p class="box">Email này đang giữ giờ <b>${esc(when)}</b>, đây là mã thanh toán của giờ đó.</p>` : ''}<div style="text-align:center">Đã giữ chỗ<h3>Chuyển khoản nhé</h3><span class="code">${d.code}</span><p>● Đang chờ chuyển khoản.</p></div>
+        <img src="https://img.vietqr.io/image/${d.bank}-${d.account}-compact2.png?amount=${d.fee}&addInfo=${d.code}&accountName=${encodeURIComponent(d.owner)}" alt="Mã QR chuyển khoản">
+        <div class="box">${bkLine('Ngân hàng', d.bank)}${bkLine('Số tài khoản', d.account, 1)}${bkLine('Chủ tài khoản', d.owner)}${bkLine('Số tiền', d.fee.toLocaleString('vi-VN') + 'đ')}${bkLine('Nội dung', d.code, 1)}</div>
+        <p>${esc(when)}. Chỗ đang được giữ cho bạn. Mình kiểm tra đã nhận tiền rồi sẽ gửi email xác nhận kèm link Google Meet. Chưa thấy mail thì bạn xem thử mục Spam nhé.</p>
+        <p>Cần đổi giờ? <a href="${LINKEDIN}" target="_blank" rel="noopener" style="color:#ffd166">Nhắn mình qua LinkedIn</a>.</p>`;
+      bkForm.hidden = true; pay.hidden = false; msg.textContent = ''; bk.scrollTop = 0;
+      if (!demo) timer = setInterval(async () => {
+        const r = await fetch(`${BOOKING_URL}?code=${d.code}`).then(x => x.json()).catch(() => ({}));
+        if (!r.paid) return;
+        clearInterval(timer);
+        pay.innerHTML = '<h3>Đã chốt lịch</h3><p>Bạn kiểm tra email xác nhận kèm link Google Meet nhé.</p>';
+      }, 20000);
+    } catch { msg.textContent = 'Có lỗi khi gửi, bạn thử lại nhé.'; }
+    finally { btn.disabled = false; }
+  });
+  pay.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => b.textContent = 'Đã chép');
+  });
+  bk.querySelector('.x').addEventListener('click', () => bk.close());
+  bk.addEventListener('close', () => clearInterval(timer));
+</script>
+</body>
   </html>
