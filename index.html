@@ -1,8 +1,9 @@
-  <!DOCTYPE html>
-  <html lang="vi">
-  <head>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloud.umami.is; frame-ancestors 'none';">
   <title>DataCounselling · Trò chuyện 1:1 về ngã rẽ Data</title>
   <meta name="description" content="45 phút trò chuyện 1:1 với Hiếu, sáng thứ Bảy, từ tháng 1 đến hết tháng 3/2027. Dành cho dân Tâm lý muốn thử sức với Data và người đi làm 1–2 năm muốn chuyển hướng.">
   <meta name="theme-color" content="#1E2B47">
@@ -21,7 +22,7 @@
     --f:'Be Vietnam Pro',system-ui,sans-serif;--serif:'Merriweather',Georgia,serif;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
   body{margin:0;background:var(--cream);color:var(--navy);font:1rem/1.7 var(--f)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
   a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--clay);text-decoration-thickness:2px}
@@ -34,6 +35,7 @@
   .dark :focus-visible,header :focus-visible{outline-color:var(--gold)}
   .skip{position:absolute;left:-999px}
   .skip:focus{left:8px;top:8px;z-index:20;background:var(--white);color:var(--navy);padding:8px 12px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
   header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--cream);border-bottom:1px solid #ffffff1a}
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
@@ -52,18 +54,18 @@
   .status-note{flex-basis:100%;font-size:.9rem;margin:4px 0 0}
 
   .dark{background:var(--navy);color:var(--cream)}
-  .hero{padding:64px 0 0}
+  .hero,section{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+  .hero>.wrap,section>.wrap{width:100%}
   .hero .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
   .hero p{color:var(--mist);max-width:54ch}
   .hero p.lead{color:var(--cream);font-size:1.1rem}
-  .hero .row{margin-top:28px}
+  .hero .row{margin-top:16px}
   dl.facts{margin:0;background:var(--cream);color:var(--navy);border-radius:10px;padding:8px 24px}
   dl.facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0}
   dl.facts div+div{border-top:1px solid var(--line)}
   dt{color:var(--ink2);font-size:.9rem}
   dd{margin:0;font-weight:600}
 
-  section{padding:72px 0}
   .alt{background:var(--sand)}
   .split{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
   .intro{color:var(--ink2);max-width:60ch}
@@ -73,14 +75,12 @@
   .beliefs li:first-child{border-top:0;padding-top:0}
   .beliefs p{margin:0;color:var(--ink2)}
 
-  /* Nhãn cột niềm tin & thanh ngang dành cho dân Tâm lý */
   .eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--clay);margin:0 0 14px}
   .psych-strip{margin-top:36px;padding:20px 24px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:24px}
   .psych-strip h3{font-size:1rem;margin-bottom:4px}
   .psych-strip p{margin:0;font-size:.92rem;color:var(--ink2);max-width:60ch}
   .psych-strip .btn{flex:none}
 
-  /* Form gom email gọn trên nền tối */
   .mail-box{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff24;text-align:left}
   .mail-box.center-box{max-width:520px;margin:24px auto 0;padding:20px 22px;background:#ffffff0c;border:1px solid #ffffff24;border-radius:10px}
   .mail-box p{font-size:.9rem;color:var(--mist);margin-bottom:10px}
@@ -93,19 +93,26 @@
   .link-subtle:hover{color:var(--cream)}
   .slot-badge{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;color:var(--gold);font-size:.86rem;font-weight:500}
 
-  .check{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:start;margin-top:28px}
-  fieldset{border:0;margin:0 0 24px;padding:0}
-  legend{font-weight:600;padding:0;margin-bottom:10px}
-  .opt{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:8px;cursor:pointer}
+  .check{display:block;max-width:680px;margin-top:20px}
+  fieldset{border:0;margin:0 0 12px;padding:0}
+  legend{font-weight:600;padding:0;margin-bottom:12px}
+  .opt{display:flex;gap:14px;align-items:center;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;margin:0;cursor:pointer;position:relative}
   .opt:hover{border-color:var(--navy)}
-  .opt input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--clay);flex:none}
-  .opt:has(input:checked){border-color:var(--clay);box-shadow:inset 4px 0 0 var(--clay)}
-  .result{position:sticky;top:88px;border-radius:10px;padding:28px}
+  #fit fieldset{display:flex;flex-wrap:wrap;gap:8px}
+  #fit .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  #fit .opt:has(input:checked){background:var(--navy);border-color:var(--navy);color:var(--cream)}
+  #fit .opt:has(input:focus-visible){outline:3px solid var(--clay);outline-offset:2px}
+  #own{width:100%;font:inherit;color:inherit;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px}
+  .nav-step span{color:var(--ink2);font-size:.9rem}
+  .nav-step .ghost:hover{background:#1e2b4714}
+  .result{border-radius:10px;padding:20px 24px}
   .result h3{font-size:1.25rem;margin-bottom:12px}
   .result p,.result li{color:var(--mist)}
-  .result ul{padding-left:18px;margin:0 0 18px}
-  .result li{margin-bottom:8px}
+  .result p{margin-bottom:8px}
+  .result ul{padding-left:18px;margin:0 0 12px}
+  .result li{margin-bottom:2px}
   .result .row{margin-top:8px}
+  #phu-hop>.wrap{max-width:728px}
 
   .steps{list-style:none;margin:32px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);counter-reset:s}
   .steps li{counter-increment:s;position:relative;padding:52px 28px 0 0}
@@ -125,48 +132,42 @@
   .end p{color:var(--mist)}
   footer{background:var(--navy);color:var(--mist);border-top:1px solid #ffffff1a;font-size:.9rem;padding:24px 0}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-
-  @media (max-width:760px){
-    .hero{padding-top:40px}
-    .hero .grid,.split,.check,.steps,.promise,.mail-grid{grid-template-columns:1fr;gap:28px}
-    .mail-grid{gap:8px}
-    section{padding:52px 0}
-    .result{position:static}
-    .steps{gap:0}
-    .steps li{padding:4px 0 28px 56px}
-    .steps li:not(:last-child)::after{top:36px;bottom:0;left:17px;right:auto;width:2px;height:auto}
-    .brand span{display:none}
-    nav{gap:14px}
-    nav a{font-size:.8rem}
-    .hero{padding-bottom:48px}
-  }
-  @media (max-width:360px){header .wrap{padding:0 12px;justify-content:center}.brand{display:none}nav{gap:12px}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-  /* Mỗi mục vừa một màn hình */
-  html{scroll-padding-top:64px}
-  .hero,section{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding:32px 0}
-  .hero>.wrap,section>.wrap{width:100%}
-  .check{display:block;max-width:680px;margin-top:20px}
-  .check fieldset{margin-bottom:12px}
-  .opt{padding:11px 16px}
-  .nav-step span{color:var(--ink2);font-size:.9rem}
-  .nav-step .ghost:hover{background:#1e2b4714}
-  .result{position:static}
-  #phu-hop>.wrap{max-width:728px}
-  /* Lựa chọn dạng bong bóng, nhẹ hơn ô đánh dấu */
-  #fit fieldset{display:flex;flex-wrap:wrap;gap:8px}
-  #fit legend{margin-bottom:12px}
-  #fit .opt{position:relative;margin:0;border-radius:999px;padding:9px 18px;align-items:center}
-  #fit .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-  #fit .opt:has(input:checked){background:var(--navy);border-color:var(--navy);color:var(--cream);box-shadow:none}
-  #fit .opt:has(input:focus-visible){outline:3px solid var(--clay);outline-offset:2px}
-  #own{width:100%;font:inherit;color:inherit;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px}
-  .result{padding:20px 24px}
-  .result p{margin-bottom:8px}
-  .result li{margin-bottom:2px}
-  .result ul{margin-bottom:12px}
   [hidden]{display:none!important}
+
+  .journey{position:relative;width:min(992px,100% - 48px);align-self:center;height:68px;margin-top:28px;flex:none}
+  .journey svg{display:block;position:absolute;left:6px;top:0;width:calc(100% - 16px);height:40px;overflow:visible}
+  .journey i{position:absolute;border-radius:50%}
+  .journey i.from{left:0;top:26px;width:12px;height:12px;background:var(--cream)}
+  .journey i.to{right:0;top:-2px;width:20px;height:20px;background:#C0613E}
+  .journey span{position:absolute;font-size:.9rem;font-weight:500;line-height:1.4;color:var(--mist)}
+  .journey span.from{left:0;top:44px}
+  .journey span.to{right:0;top:22px;transition:opacity .5s,translate .5s}
+  .journey.running span.to{opacity:0;translate:0 8px}
+  .journey i.to.arrived{animation:hop .6s ease-out}
+  @keyframes hop{35%{translate:0 -10px}65%{translate:0 0}82%{translate:0 -3px}}
+
+  /* Modal đăng ký 1:1 */
+  #bk{width:min(520px,94vw);max-height:92vh;box-sizing:border-box;padding:22px;border:1px solid #ffffff33;border-radius:24px;background:linear-gradient(#0d456a,#06233d);color:#fff;font:14px/1.6 'JetBrains Mono',monospace}
+  #bk::backdrop{background:#02131fd9}
+  #bk h2,#bk h3{font-family:var(--serif);font-size:1.45rem;line-height:1.35;margin:0 0 10px}
+
+  #bk .x{float:right;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer}
+  #bk label{display:block;margin-bottom:10px;font-weight:700}
+  #bk :is(input:not([type=radio]):not([type=checkbox]),textarea){display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 11px;font:inherit;color:#fff;background:#ffffff12;border:1px solid #ffffff55;border-radius:10px}
+  #bk :is(input,textarea):focus-visible{outline:3px solid #ffd166}
+  #bk .go{width:100%;padding:12px;margin-top:8px;border:0;border-radius:99px;background:#f2624a;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer}
+  #bk .go:disabled{opacity:.6;cursor:not-allowed}
+  #bk .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  #bk .opts label{margin:0;position:relative;font-weight:400}
+  #bk .opts input[type=radio]{position:absolute;opacity:0}
+  #bk .opts span{display:block;padding:5px 12px;border:1px solid #ffffff66;border-radius:99px;cursor:pointer}
+  #bk .opts :checked+span{background:#ffd166;color:#06233d;border-color:#ffd166}
+  #bk .opts :focus-visible+span{outline:3px solid #fff}
+  #bk .opts input[name=other]{display:none;margin-top:6px}
+  #bk .opts:has([value="Khác"]:checked) input[name=other]{display:block}
+  #bk p{margin:6px 0}
+  #bk-msg{color:#ffd166;font-size:13px}
+
   @media (min-width:761px) and (max-height:760px){
     section{padding:20px 0}
     h2{margin-bottom:8px}
@@ -179,98 +180,37 @@
     .hero,section{padding:20px 0}
     h1{font-size:1.6rem} h2{font-size:1.3rem;margin-bottom:10px} h3{font-size:.95rem;margin-bottom:2px}
     p{margin-bottom:10px}
-    .hero .grid,.split,.promise{gap:16px}
-    .hero .row{margin-top:16px;gap:8px}
+    .hero .grid,.split,.steps,.promise,.mail-grid{grid-template-columns:1fr;gap:16px}
+    .mail-grid{gap:8px}
+    .hero .row{margin-top:14px;gap:8px}
     .hero p.lead{font-size:1rem}
     dl.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:4px 16px}
     dl.facts div{display:block;padding:8px 0}
     dl.facts div+div{border-top:0}
     .beliefs li{padding:10px 0}
     .psych-strip{flex-direction:column;align-items:flex-start;margin-top:20px;padding:16px;gap:12px}
-    .opt{padding:9px 12px;margin-bottom:6px}
+    .opt{padding:9px 12px}
     .result{padding:18px}
-    .steps{margin:12px 0}
+    .steps{margin:12px 0;gap:0}
     .steps li{padding:0 0 12px 48px}
     .steps li::before{width:30px;height:30px}
-    .steps li:not(:last-child)::after{left:14px;top:30px}
+    .steps li:not(:last-child)::after{left:14px;top:30px;bottom:0;right:auto;width:2px;height:auto}
     .promise{padding-top:12px}
     .jobs{margin-bottom:0;font-size:.85rem}
     .jobs li{padding:0}
-  }
-  @media (max-width:760px) and (max-height:700px){
-    body{font-size:.85rem;line-height:1.5}
-    .hero,section{padding:12px 0}
-    .split,.promise{gap:10px}
-    p{margin-bottom:8px}
-  }
-  @media (max-width:760px){
-    nav .long{display:none}
+    .brand span,nav .long{display:none}
     header .wrap{padding:0 12px;gap:8px}
     nav{gap:12px}
+    nav a{font-size:.8rem}
+    .journey{margin-top:12px;height:64px}
+    .journey span{font-size:.72rem}
   }
   @media (max-width:420px){nav{gap:10px}nav a{font-size:.75rem}.brand svg{width:34px}}
-  @media (max-width:360px){nav{gap:8px}nav a{font-size:.72rem}header .wrap{padding:0 8px}}
-  .journey{position:relative;width:min(992px,100% - 48px);align-self:center;height:68px;margin-top:28px;flex:none}
-  .journey svg{display:block;position:absolute;left:6px;top:0;width:calc(100% - 16px);height:40px;overflow:visible}
-  .journey i{position:absolute;border-radius:50%}
-  .journey i.from{left:0;top:26px;width:12px;height:12px;background:var(--cream)}
-  .journey i.to{right:0;top:-2px;width:20px;height:20px;background:#C0613E}
-  .journey span{position:absolute;font-size:.9rem;font-weight:500;line-height:1.4;color:var(--mist)}
-  .journey span.from{left:0;top:44px}
-  .journey span.to{right:0;top:22px}
-  @media (max-width:760px){.journey{margin-top:12px;height:64px}.journey span{font-size:.72rem}}
-  .journey span.to{transition:opacity .5s,translate .5s}
-  .journey.running span.to{opacity:0;translate:0 8px}
-  .journey i.to.arrived{animation:hop .6s ease-out}
-  @keyframes hop{35%{translate:0 -10px}65%{translate:0 0}82%{translate:0 -3px}}
+  @media (max-width:360px){header .wrap{padding:0 8px;justify-content:center}.brand{display:none}nav{gap:8px}nav a{font-size:.72rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
-  <style>
-  #bk{width:min(520px,94vw);max-height:92vh;box-sizing:border-box;padding:26px;border:1px solid #ffffff33;border-radius:28px;background:linear-gradient(#0d456a,#06233d);color:#fff;font:14px/1.6 'JetBrains Mono',monospace}
-  #bk::backdrop{background:#02131fd9}
-  #bk h2,#bk h3{font-family:'Dancing Script',cursive;font-size:42px;margin:0 0 10px}
-  #bk .x{float:right;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:24px;cursor:pointer}
-  #bk label{display:block;margin-bottom:14px;font-weight:700}
-  #bk :is(input:not([type=radio]),textarea){display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;font:inherit;color:#fff;background:#ffffff12;border:1px solid #ffffff55;border-radius:12px}
-  #bk :is(input,textarea):focus-visible{outline:3px solid #ffd166}
-  #bk .box{background:#ffffff14;border-radius:14px;padding:12px 14px;margin:12px 0}
-  #bk .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  #bk .box .row2+.row2{border-top:1px solid #ffffff22;margin-top:8px;padding-top:8px}
-  #bk progress{width:100%;height:10px;accent-color:#f2624a}
-  #bk .times{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-  #bk .times label{margin:0;position:relative}
-  #bk .times input{position:absolute;opacity:0}
-  #bk .times span{display:block;padding:8px 16px;border:1px solid #ffffff66;border-radius:99px;cursor:pointer}
-  #bk .times :checked+span{background:#ffd166;color:#06233d;border-color:#ffd166}
-  #bk .times :focus-visible+span{outline:3px solid #fff}
-  #bk .times :disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
-  #bk .go{width:100%;padding:15px;border:0;border-radius:99px;background:#f2624a;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer}
-  #bk .code{display:table;margin:0 auto 12px;padding:4px 18px;border-radius:10px;background:#fff;color:#06233d;font-size:26px;font-weight:700;rotate:-2deg}
-  #bk .copy{border:1px solid #ffffff88;border-radius:99px;background:none;color:#fff;cursor:pointer;margin-left:8px}
-  #bk img{display:block;width:min(260px,100%);margin:0 auto;border-radius:16px;background:#fff}
-  #bk{padding:20px}
-  #bk h2,#bk h3{font-size:32px;line-height:1.3;margin:0 0 4px}
-  #bk label{margin-bottom:8px}
-  #bk :is(input:not([type=radio])){padding:8px 10px;margin-top:2px}
-  #bk .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  #bk .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  #bk .times span{padding:6px 2px;border-radius:12px;text-align:center;line-height:1.35}
-  #bk .times small{display:block;font-size:11px}
-  #bk .go{padding:11px;margin-top:4px}
-  #bk .box{padding:8px 12px;margin:8px 0}
-  #bk img{width:min(200px,100%)}
-  #bk p{margin:6px 0}
-  #bk .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-  #bk .opts label{margin:0;position:relative;font-weight:400}
-  #bk .opts input[type=radio]{position:absolute;opacity:0}
-  #bk .opts span{display:block;padding:4px 12px;border:1px solid #ffffff66;border-radius:99px;cursor:pointer}
-  #bk .opts :checked+span{background:#ffd166;color:#06233d;border-color:#ffd166}
-  #bk .opts :focus-visible+span{outline:3px solid #fff}
-  #bk .opts input[name=other]{display:none}
-  #bk .opts:has([value="Khác"]:checked) input[name=other]{display:block}
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=JetBrains+Mono:wght@400;700&display=swap">
 </head>
-  <body>
+<body>
   <a class="skip" href="#main">Đến nội dung chính</a>
 
   <header><div class="wrap">
@@ -287,178 +227,218 @@
   </div></header>
 
   <main id="main">
+    <div class="dark hero" id="top"><div class="wrap">
+      <div class="grid">
+        <div>
+          <h1>Muốn thử xem mình có hợp với Data?</h1>
+          <p class="lead">Mình là Hiếu, dân tay ngang làm Data từ 2020 và học thêm cử nhân Tâm lý.</p>
+          <p>Sáng thứ Bảy, mình trò chuyện 1:1 với bạn học Tâm lý, hoặc đã đi làm 1–2 năm trái ngành, đang muốn rẽ sang dữ liệu.</p>
+          <div id="hero-status" class="slot-badge" style="margin:14px 0 0">Mở đăng ký Q1/2027 · Giới hạn 4–8 buổi/tháng</div>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn" data-cal>Đăng ký trò chuyện</button>
+            <a class="btn ghost" href="#phu-hop">Xem mình có hợp không</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Thời gian</dt><dd>Sáng thứ Bảy, tháng 1–3/2027</dd></div>
+          <div><dt>Hình thức</dt><dd>1:1 qua Google Meet, 45 phút</dd></div>
+          <div><dt>Số chỗ</dt><dd>1–2 buổi mỗi sáng thứ Bảy (duyệt theo đơn)</dd></div>
+          <div style="grid-column:1/-1"><dt>Chi phí</dt><dd>Đợt mời trải nghiệm<br>Buổi tháng 1: 100.000đ (phí cam kết)<br>Buổi tháng 2 và 3: 300.000đ/buổi<br><small style="font-weight:400">Từ tháng 4 mức phí sẽ khác. Phí không hoàn lại, bạn được đổi lịch nếu báo trước 24 giờ, còn mình huỷ thì hoàn đủ.</small></dd></div>
+        </dl>
+      </div>
+    </div>
+      <div class="journey" role="img" aria-label="Đi từ chỗ đang rối đến một việc nhỏ có thể thử tiếp">
+        <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32H390C450 32 460 8 520 8H1000" fill="none" stroke="#F6F1E8" stroke-opacity=".55" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="trail" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32H390C450 32 460 8 520 8H1000" fill="none" stroke="#C0613E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+        <i class="from"></i><i class="to"></i>
+        <span class="from">Đang rối, chưa biết hỏi ai</span><span class="to">Một việc nhỏ để thử tiếp</span>
+      </div>
+    </div>
 
-  <div class="dark hero" id="top"><div class="wrap">
-    <div class="grid">
-      <div>
-        <h1>Muốn thử xem mình có hợp với Data?</h1>
-        <p class="lead">Mình là Hiếu, dân tay ngang làm Data từ 2020 và học thêm cử nhân Tâm lý.</p>
-        <p>Sáng thứ Bảy, mình trò chuyện 1:1 với bạn học Tâm lý, hoặc đã đi làm 1–2 năm trái ngành, đang muốn rẽ sang dữ liệu.</p>
-        <div id="hero-status" class="slot-badge" role="status" style="margin:14px 0 0">Đang kiểm tra lịch trống...</div>
-        <div class="row" style="margin-top:12px">
-          <button type="button" class="btn" data-cal>Chọn giờ hẹn</button>
-          <a class="btn ghost" href="#phu-hop">Xem mình có hợp không</a>
+    <section id="dc"><div class="wrap">
+      <div class="split">
+        <div>
+          <h2>DataCounselling là gì?</h2>
+          <p class="intro">Một góc nhỏ mình ghi lại chuyện làm nghề Data: những điều đã trải qua, đang học và đang thử. Quý 1/2027, DataCounselling mở các buổi trò chuyện 1:1 giới hạn.</p>
+          <p><a href="https://datacounselling.substack.com/" target="_blank" rel="noopener noreferrer">Đọc ghi chép trên Substack</a></p>
+        </div>
+        <div>
+          <p class="eyebrow">DataCounselling tin rằng</p>
+          <ul class="beliefs">
+            <li><h3>Hiểu bài toán trước, chọn công cụ sau</h3><p>Đừng bắt đầu bằng câu hỏi nên học công nghệ gì, hãy bắt đầu bằng việc cần giải quyết vấn đề gì.</p></li>
+            <li><h3>Đơn giản mà dùng được tốt hơn phức tạp rồi bỏ quên</h3><p>Giải pháp chỉ có giá trị khi thực sự được dùng.</p></li>
+            <li><h3>Không có một con đường duy nhất để học Data</h3><p>Xuất phát điểm khác nhau sẽ có thế mạnh riêng, kể cả nền tảng khoa học xã hội và tâm lý.</p></li>
+          </ul>
         </div>
       </div>
-<dl class="facts">
-  <div><dt>Thời gian</dt><dd>Sáng thứ Bảy, tháng 1–3/2027</dd></div>
-  <div><dt>Hình thức</dt><dd>1:1 qua Google Meet, 45 phút</dd></div>
-  <div><dt>Số chỗ</dt><dd id="slot-fact">1–2 buổi mỗi sáng thứ Bảy (mở theo tháng)</dd></div>
-  <div style="grid-column:1/-1"><dt>Chi phí</dt><dd>Đợt mời trải nghiệm<br>Buổi tháng 1: 100.000đ (phí cam kết)<br>Buổi tháng 2 và 3: 300.000đ/buổi<br><small style="font-weight:400">Từ tháng 4 mức phí sẽ khác. Phí không hoàn lại, bạn được đổi lịch nếu báo trước 24 giờ, còn mình huỷ thì hoàn đủ.</small></dd></div>
-</dl>
-    </div>
-  </div>
-    <div class="journey" role="img" aria-label="Đi từ chỗ đang rối đến một việc nhỏ có thể thử tiếp">
-      <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32H390C450 32 460 8 520 8H1000" fill="none" stroke="#F6F1E8" stroke-opacity=".55" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-      <svg class="trail" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32H390C450 32 460 8 520 8H1000" fill="none" stroke="#C0613E" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-      <i class="from"></i><i class="to"></i>
-      <span class="from">Đang rối, chưa biết hỏi ai</span><span class="to">Một việc nhỏ để thử tiếp</span>
-    </div>
-  </div>
 
-  <section id="dc"><div class="wrap">
-    <div class="split">
-      <div>
-        <h2>DataCounselling là gì?</h2>
-        <p class="intro">Một góc nhỏ mình ghi lại chuyện làm nghề Data: những điều đã trải qua, đang học và đang thử. Quý 1/2027, DataCounselling mở các buổi trò chuyện 1:1 giới hạn.</p>
-        <p><a href="https://datacounselling.substack.com/" target="_blank" rel="noopener">Đọc ghi chép trên Substack</a></p>
+      <div class="psych-strip">
+        <div>
+          <h3>Bạn đang học hoặc mới tốt nghiệp ngành Tâm lý?</h3>
+          <p>Thống kê, đo lường hay hiểu hành vi con người đều rất gần với nghề Data. Nếu muốn thử sức với ngã rẽ này, mình có ghi chép riêng và ưu tiên xếp lịch cho bạn.</p>
+        </div>
+        <button type="button" class="btn sm" id="go-psych">Nhận ghi chép & ưu tiên lịch</button>
       </div>
+    </div></section>
+
+    <section id="phu-hop" class="alt"><div class="wrap">
+      <h2>Buổi này có hợp với bạn không?</h2>
+      <p class="intro">Không có đúng sai, chọn nhanh để xem gợi ý trên màn hình. Thông tin chỉ được gửi đi nếu bạn chủ động để lại email ở bước kết quả.</p>
+      <div class="check">
+        <form id="fit">
+          <fieldset data-step="0">
+            <legend>Nghe câu nào giống bạn? Chọn mấy câu cũng được.</legend>
+            <label class="opt"><input type="checkbox" data-fit="Mình học Tâm lý, có thể nối nền tảng này sang việc Data như thế nào?"><span>Học Tâm lý (chính quy hoặc VB2), muốn thử xem ngã Data có hợp không</span></label>
+            <label class="opt"><input type="checkbox" data-fit="Mình nên bắt đầu từ đâu, với xuất phát điểm hiện tại?"><span>Đã đi làm 1–2 năm, muốn qua Data mà chưa biết bắt đầu từ đâu</span></label>
+            <label class="opt"><input type="checkbox" data-fit="Với những gì đã tự học, mình đang đứng ở đâu?"><span>Tự học cũng lâu rồi, không biết mình tới đâu</span></label>
+            <label class="opt"><input type="checkbox" data-fit="Trong các công cụ được khuyên, cái nào cần lúc này?"><span>Ngợp quá, ai cũng bảo học thêm cái này cái kia</span></label>
+            <label class="opt"><input type="checkbox" id="other"><span>Chuyện của mình hơi khác</span></label>
+            <input type="text" id="own" maxlength="140" placeholder="Kể một câu thôi (không bắt buộc)" aria-label="Chuyện của bạn" hidden>
+          </fieldset>
+          <fieldset data-step="1" hidden>
+            <legend>Bạn có đang mong buổi này có mấy thứ sau không?</legend>
+            <label class="opt"><input type="checkbox" data-no="lớp dạy công cụ từ đầu"><span>Lớp dạy công cụ từ đầu</span></label>
+            <label class="opt"><input type="checkbox" data-no="người làm hộ bài tập, dự án"><span>Người làm hộ bài tập hoặc dự án</span></label>
+            <label class="opt"><input type="checkbox" data-no="lời hứa đảm bảo việc làm"><span>Lời hứa đảm bảo việc làm</span></label>
+          </fieldset>
+          <div class="row nav-step">
+            <button type="button" class="btn ghost" id="back" hidden>Quay lại</button>
+            <button type="button" class="btn" id="next">Tiếp tục</button>
+            <span id="count">Câu 1 trên 2</span>
+          </div>
+        </form>
+        <div class="result dark" id="result" aria-live="polite" tabindex="-1" hidden></div>
+      </div>
+    </div></section>
+
+    <section id="buoi"><div class="wrap">
+      <h2>Một buổi trò chuyện diễn ra thế nào?</h2>
+      <p class="intro">Không có giáo trình hay công thức chung nào ở đây, buổi trò chuyện đi thẳng vào câu chuyện của bạn.</p>
+      <ol class="steps">
+        <li><h3>Gửi vài dòng về chuyện của bạn</h3><p>Bạn để lại thông tin ngắn gọn về điểm đang vướng. Trong 24–48 giờ, mình đọc và gửi email phản hồi kèm các khung giờ trống và thông tin chuyển khoản nếu buổi này thực sự hợp với bạn.</p></li>
+        <li><h3>Trò chuyện 45 phút</h3><p>Sau khi chốt lịch qua email, ta gặp nhau trên Google Meet và đi thẳng vào câu chuyện của bạn: điều bạn đang vướng hoặc chưa biết hỏi ai.</p></li>
+        <li><h3>Sau buổi</h3><p>Mình gửi lại vài dòng tóm tắt kèm một bài tập nhỏ để bạn tự thử sức xem mình có hợp không.</p></li>
+      </ol>
+      <div class="promise">
+        <div><h3>Bạn nhận được gì</h3><p>45 phút mình lắng nghe và chia sẻ lại những gì mình biết. Mình không có sẵn mọi câu trả lời.</p></div>
+        <div><h3>Chuyện riêng của bạn</h3><p>Nếu có bài học chung đáng viết lại cho DataCounselling, mọi thông tin nhận diện cá nhân đều được bỏ đi, và mình chỉ viết khi bạn đồng ý.</p></div>
+      </div>
+    </div></section>
+
+    <section id="hieu" class="alt"><div class="wrap split">
       <div>
-        <p class="eyebrow">DataCounselling tin rằng</p>
-        <ul class="beliefs">
-          <li><h3>Hiểu bài toán trước, chọn công cụ sau</h3><p>Đừng bắt đầu bằng câu hỏi nên học công nghệ gì, hãy bắt đầu bằng việc cần giải quyết vấn đề gì.</p></li>
-          <li><h3>Đơn giản mà dùng được tốt hơn phức tạp rồi bỏ quên</h3><p>Giải pháp chỉ có giá trị khi thực sự được dùng.</p></li>
-          <li><h3>Không có một con đường duy nhất để học Data</h3><p>Xuất phát điểm khác nhau sẽ có thế mạnh riêng, kể cả nền tảng khoa học xã hội và tâm lý.</p></li>
+        <h2>Mình cũng từng là dân tay ngang</h2>
+        <ul class="jobs" aria-label="Những việc Hiếu đã làm">
+          <li>Dựng và vận hành quán cà phê</li>
+          <li>Showroom nội thất</li>
+          <li>Quản lý dịch vụ co-working space</li>
+          <li>Theo dõi và cải tiến sản xuất nội thất</li>
+          <li>Làm Data, từ 2020 (và cử nhân Tâm lý)</li>
         </ul>
       </div>
-    </div>
-
-    <div class="psych-strip">
-      <div>
-        <h3>Bạn đang học hoặc mới tốt nghiệp ngành Tâm lý?</h3>
-        <p>Thống kê, đo lường hay hiểu hành vi con người đều rất gần với nghề Data. Nếu muốn thử sức với ngã rẽ này, mình có ghi chép riêng và ưu tiên xếp lịch cho bạn.</p>
+      <div class="story">
+        <p>Mình là Hiếu, cử nhân Tâm lý. Làm Data từ 2020, mình mang đến buổi 1:1 cả kinh nghiệm làm nghề lẫn tâm thế của một người lắng nghe. Đây là trò chuyện về chuyện nghề, không phải tham vấn tâm lý.</p>
+        <p>Không có nền công nghệ bài bản, thứ mình có lúc bắt đầu chỉ là những bài toán thật ở chỗ làm. Học đến đâu thử đến đó, sai thì quay lại sửa.</p>
+        <h3>Vì sao mình muốn lắng nghe?</h3>
+        <p>Vì mình nhớ cảm giác bắt đầu từ gần như con số không, và cả sự chênh vênh khi học xong Tâm lý nhưng chưa chắc mình hợp đi hướng lâm sàng.</p>
+        <p>Mình muốn nghe xem những người đang bước vào nghề hôm nay thực sự kẹt ở đâu, để vừa giúp bạn gỡ bớt phần nào, vừa tự làm rõ cách mình có thể đồng hành lâu dài.</p>
+        <p><a data-in href="#">LinkedIn của Hiếu</a></p>
       </div>
-      <button type="button" class="btn sm" id="go-psych">Nhận ghi chép & ưu tiên lịch</button>
-    </div>
-  </div></section>
+    </div></section>
 
-  <section id="phu-hop" class="alt"><div class="wrap">
-    <h2>Buổi này có hợp với bạn không?</h2>
-    <p class="intro">Không có đúng sai, chọn nhanh để xem gợi ý trên màn hình. Thông tin chỉ được gửi đi nếu bạn chủ động để lại email ở bước kết quả.</p>
-    <div class="check">
-      <form id="fit">
-        <fieldset data-step="0">
-          <legend>Nghe câu nào giống bạn? Chọn mấy câu cũng được.</legend>
-          <label class="opt"><input type="checkbox" data-fit="Mình học Tâm lý, có thể nối nền tảng này sang việc Data như thế nào?"><span>Học Tâm lý (chính quy hoặc VB2), muốn thử xem ngã Data có hợp không</span></label>
-          <label class="opt"><input type="checkbox" data-fit="Mình nên bắt đầu từ đâu, với xuất phát điểm hiện tại?"><span>Đã đi làm 1–2 năm, muốn qua Data mà chưa biết bắt đầu từ đâu</span></label>
-          <label class="opt"><input type="checkbox" data-fit="Với những gì đã tự học, mình đang đứng ở đâu?"><span>Tự học cũng lâu rồi, không biết mình tới đâu</span></label>
-          <label class="opt"><input type="checkbox" data-fit="Trong các công cụ được khuyên, cái nào cần lúc này?"><span>Ngợp quá, ai cũng bảo học thêm cái này cái kia</span></label>
-          <label class="opt"><input type="checkbox" id="other"><span>Chuyện của mình hơi khác</span></label>
-          <input type="text" id="own" maxlength="140" placeholder="Kể một câu thôi (không bắt buộc)" aria-label="Chuyện của bạn" hidden>
-        </fieldset>
-        <fieldset data-step="1" hidden>
-          <legend>Bạn có đang mong buổi này có mấy thứ sau không?</legend>
-          <label class="opt"><input type="checkbox" data-no="lớp dạy công cụ từ đầu"><span>Lớp dạy công cụ từ đầu</span></label>
-          <label class="opt"><input type="checkbox" data-no="người làm hộ bài tập, dự án"><span>Người làm hộ bài tập hoặc dự án</span></label>
-          <label class="opt"><input type="checkbox" data-no="lời hứa đảm bảo việc làm"><span>Lời hứa đảm bảo việc làm</span></label>
-        </fieldset>
-        <div class="row nav-step">
-          <button type="button" class="btn ghost" id="back" hidden>Quay lại</button>
-          <button type="button" class="btn" id="next">Tiếp tục</button>
-          <span id="count">Câu 1 trên 2</span>
+    <section class="dark end" id="hen"><div class="wrap">
+      <h2>Bạn kể chuyện của bạn, mình cùng gỡ</h2>
+      <p id="end-desc">Nếu trải nghiệm của mình giúp bạn đỡ loay hoay hơn một chút, cuộc trò chuyện này đáng để thử.</p>
+
+      <div class="row" id="end-actions">
+        <button type="button" class="btn" data-cal>Đăng ký trò chuyện</button>
+        <a class="btn ghost" href="https://datacounselling.substack.com/" target="_blank" rel="noopener noreferrer">Đọc ghi chép trước</a>
+      </div>
+
+      <button type="button" class="link-subtle" id="toggle-waitlist">Chưa tiện sáng thứ Bảy? Để lại email nhận lịch mời riêng tháng sau</button>
+
+      <form class="mail-box center-box" id="waitlist-form" hidden>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="mail-title" id="wl-title">Đăng ký danh sách chờ ưu tiên</p>
+        <p id="wl-desc">Cuối tháng, trước khi mở lịch công khai, mình sẽ gửi email mời riêng từng bạn trong danh sách này để chọn giờ trước.</p>
+        <div class="mail-grid">
+          <input type="email" name="email" id="wl-email" placeholder="Email của bạn" required maxlength="150" aria-label="Email của bạn">
+          <select name="group" id="wl-group" required aria-label="Nền tảng hiện tại của bạn">
+            <option value="">Bạn đang ở nhóm nào?</option>
+            <option value="Học / tốt nghiệp VB2 Tâm lý">Học / tốt nghiệp VB2 Tâm lý</option>
+            <option value="Sinh viên / tốt nghiệp Tâm lý">Sinh viên / tốt nghiệp Tâm lý</option>
+            <option value="Đã đi làm 1–2 năm, trái ngành">Đã đi làm 1–2 năm, trái ngành</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div class="mail-actions">
+          <button type="submit" class="btn sm">Gửi thông tin</button>
+          <p class="mail-msg" role="status" aria-live="polite"></p>
         </div>
       </form>
-      <div class="result dark" id="result" aria-live="polite" tabindex="-1" hidden></div>
-    </div>
-  </div></section>
-
-  <section id="buoi"><div class="wrap">
-    <h2>Một buổi trò chuyện diễn ra thế nào?</h2>
-    <p class="intro">Không có giáo trình hay công thức chung nào ở đây, buổi trò chuyện đi thẳng vào câu chuyện của bạn.</p>
-    <ol class="steps">
-      <li><h3>Chọn giờ hoặc vào danh sách chờ</h3><p>Mình mở lịch theo từng tháng. Nếu còn chỗ, bạn chọn giờ, chuyển khoản qua mã QR và nhận email xác nhận kèm link Google Meet. Nếu đã kín lịch, bạn để lại email để nhận thư mời riêng cuối tháng.</p></li>
-      <li><h3>Trò chuyện 45 phút</h3><p>Đi thẳng vào câu chuyện của bạn: điều bạn đang vướng hoặc chưa biết hỏi ai.</p></li>
-      <li><h3>Sau buổi</h3><p>Mình gửi lại vài dòng tóm tắt kèm một bài tập nhỏ để bạn tự thử sức xem mình có hợp không.</p></li>
-    </ol>
-    <div class="promise">
-      <div><h3>Bạn nhận được gì</h3><p>45 phút mình lắng nghe và chia sẻ lại những gì mình biết. Mình không có sẵn mọi câu trả lời.</p></div>
-      <div><h3>Chuyện riêng của bạn</h3><p>Nếu có bài học chung đáng viết lại cho DataCounselling, mọi thông tin nhận diện cá nhân đều được bỏ đi, và mình chỉ viết khi bạn đồng ý.</p></div>
-    </div>
-  </div></section>
-
-  <section id="hieu" class="alt"><div class="wrap split">
-    <div>
-      <h2>Mình cũng từng là dân tay ngang</h2>
-      <ul class="jobs" aria-label="Những việc Hiếu đã làm">
-        <li>Dựng và vận hành quán cà phê</li>
-        <li>Showroom nội thất</li>
-        <li>Quản lý dịch vụ co-working space</li>
-        <li>Theo dõi và cải tiến sản xuất nội thất</li>
-        <li>Làm Data, từ 2020 (và cử nhân Tâm lý)</li>
-      </ul>
-    </div>
-    <div class="story">
-      <p>Mình là Hiếu, cử nhân Tâm lý. Làm Data từ 2020, mình mang đến buổi 1:1 cả kinh nghiệm làm nghề lẫn tâm thế của một người lắng nghe. Đây là trò chuyện về chuyện nghề, không phải tham vấn tâm lý.</p>
-      <p>Không có nền công nghệ bài bản, thứ mình có lúc bắt đầu chỉ là những bài toán thật ở chỗ làm. Học đến đâu thử đến đó, sai thì quay lại sửa.</p>
-      <h3>Vì sao mình muốn lắng nghe?</h3>
-      <p>Vì mình nhớ cảm giác bắt đầu từ gần như con số không, và cả sự chênh vênh khi học xong Tâm lý nhưng chưa chắc mình hợp đi hướng lâm sàng.</p>
-      <p>Mình muốn nghe xem những người đang bước vào nghề hôm nay thực sự kẹt ở đâu, để vừa giúp bạn gỡ bớt phần nào, vừa tự làm rõ cách mình có thể đồng hành lâu dài.</p>
-      <p><a data-in href="#">LinkedIn của Hiếu</a></p>
-    </div>
-  </div></section>
-
-  <section class="dark end" id="hen"><div class="wrap">
-    <div id="slot-badge" class="slot-badge" hidden></div>
-    <h2>Bạn kể chuyện của bạn, mình cùng gỡ</h2>
-    <p id="end-desc">Nếu trải nghiệm của mình giúp bạn đỡ loay hoay hơn một chút, cuộc trò chuyện này đáng để thử.</p>
-
-    <div class="row" id="end-actions">
-      <button type="button" class="btn" data-cal>Chọn giờ hẹn</button>
-      <a class="btn ghost" href="https://datacounselling.substack.com/" target="_blank" rel="noopener">Đọc ghi chép trước</a>
-    </div>
-
-    <button type="button" class="link-subtle" id="toggle-waitlist">Chưa tiện sáng thứ Bảy? Để lại email nhận lịch mời riêng tháng sau</button>
-
-    <!-- Form hàng đợi: tự hiện khi slots_left = 0 hoặc khi bấm vào nút trên / thanh Tâm lý -->
-    <form class="mail-box center-box" id="waitlist-form" hidden>
-      <p class="mail-title" id="wl-title">Đăng ký danh sách chờ ưu tiên</p>
-      <p id="wl-desc">Cuối tháng, trước khi mở lịch công khai, mình sẽ gửi email mời riêng từng bạn trong danh sách này để chọn giờ trước.</p>
-      <div class="mail-grid">
-        <input type="email" name="email" id="wl-email" placeholder="Email của bạn" required aria-label="Email của bạn">
-        <select name="group" id="wl-group" required aria-label="Nền tảng hiện tại của bạn">
-          <option value="">Bạn đang ở nhóm nào?</option>
-          <option value="Học / tốt nghiệp VB2 Tâm lý">Học / tốt nghiệp VB2 Tâm lý</option>
-          <option value="Sinh viên / tốt nghiệp Tâm lý">Sinh viên / tốt nghiệp Tâm lý</option>
-          <option value="Đã đi làm 1–2 năm, trái ngành">Đã đi làm 1–2 năm, trái ngành</option><option value="Khác">Khác</option>
-        </select>
-      </div>
-      <div class="mail-actions">
-        <button type="submit" class="btn sm">Gửi thông tin</button>
-        <p class="mail-msg" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-  </div></section>
+    </div></section>
   </main>
 
   <footer><div class="wrap"><span>DataCounselling. Những ghi chép nhỏ về chuyện làm Data.</span><a data-in href="#">LinkedIn của Hiếu</a></div></footer>
 
+  <dialog id="bk" aria-label="Đăng ký buổi 1:1">
+    <button type="button" class="x" aria-label="Đóng">×</button>
+    <form id="bk-form">
+      <h2>Đăng ký trò chuyện 1:1</h2>
+      <p style="font-size:13px;opacity:.85;margin-bottom:12px">
+        Mình đọc kỹ từng đăng ký và phản hồi qua email trong 24–48 giờ (kèm khung giờ trống và thông tin chuyển khoản nếu phù hợp).
+      </p>
+
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label>Tên của bạn<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email nhận phản hồi<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+
+      <b>Nền tảng hiện tại của bạn?</b>
+      <div class="opts">
+        <label><input type="radio" name="group" value="Học / tốt nghiệp VB2 Tâm lý" required><span>Học / tốt nghiệp VB2 Tâm lý</span></label>
+        <label><input type="radio" name="group" value="Sinh viên / tốt nghiệp Tâm lý"><span>Sinh viên / tốt nghiệp Tâm lý</span></label>
+        <label><input type="radio" name="group" value="Đã đi làm 1–2 năm, trái ngành"><span>Đã đi làm 1–2 năm, trái ngành</span></label>
+        <label><input type="radio" name="group" value="Khác"><span>Khác</span></label>
+        <input name="other" maxlength="100" aria-label="Nền tảng khác" placeholder="Bạn ghi rõ nhé">
+      </div>
+
+      <label>Bạn đang vướng ở điểm nào nhất và mong nhận được gì sau 45 phút?
+        <textarea name="note" rows="3" required maxlength="600" placeholder="Kể ngắn gọn 2–3 câu thôi nhé..."></textarea>
+      </label>
+
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;cursor:pointer">
+        <input type="checkbox" name="agree" required style="width:auto;margin-top:4px">
+        <span>Mình hiểu đây là buổi trò chuyện định hướng (không dạy công cụ từ đầu) và đã xem mức phí trải nghiệm (100k tháng 1; 300k tháng 2–3).</span>
+      </label>
+
+      <button class="go" type="submit">Gửi đăng ký</button>
+    </form>
+
+    <div id="bk-done" hidden style="text-align:center;padding:12px 0">
+      <h3>Đã nhận thông tin</h3>
+      <p>Cảm ơn bạn đã chia sẻ. Mình sẽ đọc và phản hồi qua email trong vòng <b>24–48 giờ</b> (bạn nhớ kiểm tra cả mục Spam nhé).</p>
+      <p style="font-size:13px;opacity:.85">Trong lúc chờ, bạn có thể <a href="https://datacounselling.substack.com/" target="_blank" rel="noopener noreferrer" style="color:#ffd166">đọc trước ghi chép trên Substack</a>.</p>
+      <button type="button" class="go" id="bk-close-done" style="margin-top:12px">Đóng</button>
+    </div>
+
+    <p id="bk-msg" role="status" aria-live="polite"></p>
+  </dialog>
+
   <script>
   /* Dán link của bạn vào các dòng dưới đây */
-  const BOOKING_URL = 'https://script.google.com/macros/s/AKfycbyYUHcxfMb5UP3WgM9ZXpZJVd4QKvpDOn-_Ng4YbZf5uQ8lLjzz9ETLeBXoLZTmArYi0A/exec'; // Dán link Web App Google Apps Script vào đây (https://script.google.com/macros/s/.../exec)
   const LINKEDIN = 'https://www.linkedin.com/in/lamhieu1312/';
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyYUHcxfMb5UP3WgM9ZXpZJVd4QKvpDOn-_Ng4YbZf5uQ8lLjzz9ETLeBXoLZTmArYi0A/exec'; // Dán link Web App Google Apps Script vào đây (https://script.google.com/macros/s/.../exec)
   const UMAMI_ID = 'c4de1200-a75c-404e-89fe-21459da0110e';   // Website ID lấy trong Umami; để trống thì không đo gì
-
-
-  let isFull = false;
 
   const result = document.getElementById('result');
   const boxes = [...document.querySelectorAll('#fit input')];
   const waitlistForm = document.getElementById('waitlist-form');
   const toggleWaitlist = document.getElementById('toggle-waitlist');
-  const slotBadge = document.getElementById('slot-badge');
-  const slotFact = document.getElementById('slot-fact');
-  const endActions = document.getElementById('end-actions');
+  const bk = document.getElementById('bk');
+  const bkForm = document.getElementById('bk-form');
+  const bkDone = document.getElementById('bk-done');
+  const bkMsg = document.getElementById('bk-msg');
 
   function openWaitlist(presetGroup) {
     waitlistForm.hidden = false;
@@ -467,33 +447,19 @@
     setTimeout(() => document.getElementById('wl-email').focus({ preventScroll: true }), 450);
   }
 
-  /* 1. Đọc số phiên còn lại của tháng từ Google Sheet (tab Config) */
-  const heroStatus = document.getElementById('hero-status');
-  if (SCRIPT_URL) {
-    fetch(SCRIPT_URL)
-      .then(r => r.json())
-      .then(data => {
-        const left = Number(data.slots_left);
-        const month = data.month_label;
-        if (Number.isNaN(left)) { heroStatus.hidden = true; return; }
-        isFull = left <= 0;
-        const text = isFull ? 'Hiện chưa có giờ trống' : `Còn ${left} giờ trống trong ${month.toLowerCase()}`;
-        heroStatus.textContent = slotBadge.textContent = text;
-        slotBadge.hidden = false;
-        if (isFull) {
-          slotFact.textContent = 'Chưa có giờ trống (mở danh sách chờ)';
-          document.querySelectorAll('[data-cal]').forEach(b => b.textContent = 'Đăng ký danh sách chờ ưu tiên');
-          toggleWaitlist.hidden = true;
-          waitlistForm.hidden = false;
-        }
-      })
-      .catch(() => { heroStatus.hidden = true; }); // lỗi mạng: giữ nút Chọn giờ hẹn
-  } else heroStatus.hidden = true;
+  function openBooking() {
+    bkForm.reset();
+    bkForm.hidden = false;
+    bkDone.hidden = true;
+    bkMsg.textContent = '';
+    bk.showModal();
+  }
 
-  /* 2. Hàm gửi email chung về Google Apps Script */
+  /* 1. Hàm gửi email chung về Google Apps Script (Waitlist & Khảo sát) */
   async function submitEmailForm(formEl, source, noteText) {
     const email = formEl.querySelector('input[name="email"]').value.trim();
     const group = formEl.querySelector('select[name="group"]').value;
+    const website = formEl.querySelector('input[name="website"]')?.value || '';
     const btn = formEl.querySelector('button[type="submit"]');
     const msg = formEl.querySelector('.mail-msg');
 
@@ -508,14 +474,13 @@
     try {
       const res = await (await fetch(SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ source, email, group, note: noteText || '' })
+        body: JSON.stringify({ source, website, email, group, note: noteText || '' })
       })).json();
       if (res.error) { msg.textContent = res.error; return; }
       formEl.reset();
-      const isPsych = group.includes('Tâm lý');
       msg.textContent = res.seen ? 'Email này đã có trong danh sách rồi.' : 'Đã lưu. Bạn kiểm tra email nhé (xem cả mục Spam).';
       if (window.umami) umami.track('gui-email-' + source);
-    } catch (err) {
+    } catch {
       msg.textContent = 'Có lỗi nhỏ khi gửi, bạn thử lại giúp mình nhé.';
     } finally {
       btn.disabled = false;
@@ -524,7 +489,7 @@
 
   waitlistForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    submitEmailForm(waitlistForm, isFull ? 'kin-lich' : 'hang-doi', '');
+    submitEmailForm(waitlistForm, 'hang-doi', '');
   });
 
   toggleWaitlist.addEventListener('click', () => {
@@ -536,24 +501,72 @@
     openWaitlist('Học / tốt nghiệp VB2 Tâm lý');
   });
 
+  /* 2. Gửi form đăng ký 1:1 */
+  bkForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = bkForm.querySelector('.go');
+    const raw = Object.fromEntries(new FormData(bkForm));
+
+    if (!SCRIPT_URL) {
+      bkMsg.textContent = 'Form đang được cập nhật, bạn nhắn mình qua LinkedIn nhé.';
+      return;
+    }
+
+    const payload = {
+      source: 'dang-ky-1-1',
+      website: raw.website || '',
+      name: raw.name.trim(),
+      email: raw.email.trim(),
+      group: raw.group === 'Khác' && raw.other ? 'Khác: ' + raw.other.trim() : raw.group,
+      note: raw.note.trim()
+    };
+
+    btn.disabled = true;
+    bkMsg.textContent = 'Đang gửi...';
+
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.error) {
+        bkMsg.textContent = data.error;
+        return;
+      }
+      bkForm.hidden = true;
+      bkDone.hidden = false;
+      bkMsg.textContent = '';
+      if (window.umami) umami.track('gui-dang-ky-1-1');
+    } catch {
+      bkMsg.textContent = 'Có lỗi nhỏ khi gửi, bạn thử lại hoặc nhắn LinkedIn giúp mình nhé.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  bk.querySelector('.x').addEventListener('click', () => bk.close());
+  document.getElementById('bk-close-done').addEventListener('click', () => bk.close());
+
   /* 3. Khảo sát độ phù hợp + ô gom email ở kết quả */
   function getCtaHtml() {
-    const label = isFull ? 'Đăng ký danh sách chờ ưu tiên' : 'Chọn giờ hẹn';
-    return `<div class="row"><button type="button" class="btn" data-cal>${label}</button><button type="button" class="btn ghost" data-again>Làm lại</button></div>`;
+    return '<div class="row"><button type="button" class="btn" data-cal>Đăng ký trò chuyện</button><button type="button" class="btn ghost" data-again>Làm lại</button></div>';
   }
 
   function getQuizEmailHtml(defaultGroup) {
     return `
       <form class="mail-box" id="quiz-mail-form">
-        <p class="mail-title">Chưa muốn đặt lịch ngay?</p>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="mail-title">Chưa muốn đăng ký ngay?</p>
         <p>Để lại email để nhận bài làm thử nhỏ (30-60 phút) và nhận thư mời riêng khi mình mở lịch tháng mới:</p>
         <div class="mail-grid">
-          <input type="email" name="email" placeholder="Email của bạn" required aria-label="Email của bạn">
+          <input type="email" name="email" placeholder="Email của bạn" required maxlength="150" aria-label="Email của bạn">
           <select name="group" required aria-label="Nền tảng hiện tại của bạn">
             <option value="">Bạn đang ở nhóm nào?</option>
             <option value="Học / tốt nghiệp VB2 Tâm lý"${defaultGroup === 'Học / tốt nghiệp VB2 Tâm lý' ? ' selected' : ''}>Học / tốt nghiệp VB2 Tâm lý</option>
             <option value="Sinh viên / tốt nghiệp Tâm lý">Sinh viên / tốt nghiệp Tâm lý</option>
-            <option value="Đã đi làm 1–2 năm, trái ngành">Đã đi làm 1–2 năm, trái ngành</option><option value="Khác">Khác</option>
+            <option value="Đã đi làm 1–2 năm, trái ngành">Đã đi làm 1–2 năm, trái ngành</option>
+            <option value="Khác">Khác</option>
           </select>
         </div>
         <div class="mail-actions">
@@ -578,7 +591,7 @@
     } else if (yes.length) {
       result.innerHTML = `<h3>Hợp một phần</h3><p>Buổi này không có ${no.join('; ')}. Nhưng mình vẫn có thể cùng bạn gỡ phần còn lại.</p>` + questions + getCtaHtml() + emailBlock;
     } else if (no.length) {
-      result.innerHTML = `<h3>Có lẽ buổi này chưa đúng thứ bạn cần</h3><p>Buổi trò chuyện không có ${no.join('; ')}. Nếu muốn hiểu cách mình nghĩ về nghề, bạn có thể đọc ghi chép trước.</p><p><a href="https://datacounselling.substack.com/" target="_blank" rel="noopener">Đọc ghi chép trên Substack</a></p><button type="button" class="btn ghost" data-again>Làm lại</button>`;
+      result.innerHTML = `<h3>Có lẽ buổi này chưa đúng thứ bạn cần</h3><p>Buổi trò chuyện không có ${no.join('; ')}. Nếu muốn hiểu cách mình nghĩ về nghề, bạn có thể đọc ghi chép trước.</p><p><a href="https://datacounselling.substack.com/" target="_blank" rel="noopener noreferrer">Đọc ghi chép trên Substack</a></p><button type="button" class="btn ghost" data-again>Làm lại</button>`;
     } else {
       result.innerHTML = '<h3>Bạn chưa chọn câu nào</h3><p>Chuyện của bạn không nằm trong danh sách? Bạn vẫn có thể đọc ghi chép hoặc xem cách một buổi diễn ra ở mục kế tiếp.</p><button type="button" class="btn ghost" data-again>Làm lại</button>';
     }
@@ -625,28 +638,17 @@
     if (e.target.closest('[data-again]')) { form.reset(); document.getElementById('own').hidden = true; show(0); }
   });
 
-  /* Một trình xử lý chung, dùng được cả cho nút được tạo sau */
+  /* 4. Trình xử lý click chung */
   document.addEventListener('click', (e) => {
     const cal = e.target.closest('[data-cal]');
     const li = e.target.closest('[data-in]');
     if (!cal && !li) return;
     e.preventDefault();
-    if (cal && isFull) return openWaitlist('');
-    const el = cal || li;
-    if (cal && (BOOKING_URL || location.protocol === 'file:')) return openBooking();
-    const url = cal ? '' : LINKEDIN;
-    if (url) return void window.open(url, '_blank', 'noopener');
-    const box = el.parentElement;
-    if (!box.querySelector('.status-note')) {
-      const note = document.createElement('p');
-      note.className = 'status-note';
-      note.setAttribute('role', 'status');
-      note.textContent = cal ? 'Lịch hẹn sắp mở.' : 'LinkedIn sắp được cập nhật.';
-      box.appendChild(note);
-    }
+    if (cal) return openBooking();
+    if (LINKEDIN) return void window.open(LINKEDIN, '_blank', 'noopener,noreferrer');
   });
 
-  /* Đánh dấu mục đang xem */
+  /* 5. Đánh dấu mục đang xem */
   const links = [...document.querySelectorAll('nav a')];
   function onScroll() {
     const mark = innerHeight * 0.35;
@@ -663,7 +665,7 @@
   if (OLD[location.hash]) location.replace(OLD[location.hash]);
   onScroll();
 
-  /* Chấm cam chạy một lần từ điểm đầu rồi dừng ở điểm cuối */
+  /* 6. Chấm cam chạy một lần */
   const journey = document.querySelector('.journey');
   const line = journey.querySelector('path');
   const trail = journey.querySelector('.trail');
@@ -700,7 +702,7 @@
     });
   }
 
-  /* Đo ẩn danh bằng Umami */
+  /* 7. Đo ẩn danh bằng Umami */
   if (UMAMI_ID) {
     const queue = [];
     const track = (name, data) => window.umami ? umami.track(name, data) : queue.push([name, data]);
@@ -725,98 +727,12 @@
     document.addEventListener('click', e => {
       const el = e.target.closest('[data-cal], [data-in], a[href*="substack.com"]');
       if (!el) return;
-      const name = el.matches('[data-cal]') ? 'bam-chon-gio' : el.matches('[data-in]') ? 'bam-linkedin' : 'bam-substack';
+      const name = el.matches('[data-cal]') ? 'bam-dang-ky' : el.matches('[data-in]') ? 'bam-linkedin' : 'bam-substack';
       track(name, { muc: el.closest('section')?.id || 'ngoai-muc' });
     });
-
 
     document.querySelector('footer span').append(' Trang đếm lượt xem và lượt bấm ẩn danh, không dùng cookie.');
   }
   </script>
-  <dialog id="bk" aria-label="Đặt buổi 1:1">
-  <button type="button" class="x" aria-label="Đóng">×</button>
-  <form id="bk-form">
-    <h2>Trò chuyện 1:1</h2>
-    <div id="bk-info"></div>
-    <div id="bk-slots"></div>
-    <label>Họ và tên<input name="name" required autocomplete="name"></label>
-    <label>Email (để nhận xác nhận và link Google Meet)<input name="email" type="email" required autocomplete="email"></label>
-    <b>Nền tảng hiện tại của bạn?</b>
-    <div class="opts"><label><input type="radio" name="group" value="Học / tốt nghiệp VB2 Tâm lý" required><span>Học / tốt nghiệp VB2 Tâm lý</span></label><label><input type="radio" name="group" value="Sinh viên / tốt nghiệp Tâm lý" required><span>Sinh viên / tốt nghiệp Tâm lý</span></label><label><input type="radio" name="group" value="Đã đi làm 1–2 năm, chưa có nền tảng công nghệ" required><span>Đã đi làm 1–2 năm, chưa có nền tảng công nghệ</span></label><label><input type="radio" name="group" value="Khác"><span>Khác</span></label>
-      <input name="other" aria-label="Nền tảng khác" placeholder="Bạn ghi rõ nhé"></div>
-    <label>Bạn đang vướng ở điểm nào nhất khi tìm hiểu Data?<textarea name="note" rows="2"></textarea></label>
-    <p>Phí đợt mời trải nghiệm: buổi hẹn tháng 1 là 100.000đ (phí cam kết), tháng 2 và 3 là 300.000đ/buổi. Từ tháng 4 mức phí sẽ khác. Phí không hoàn lại, bạn được đổi lịch nếu báo trước 24 giờ, còn mình huỷ thì hoàn đủ.</p>
-    <button class="go" type="submit">Xác nhận đăng ký</button>
-  </form>
-  <div id="bk-pay" hidden></div>
-  <p id="bk-msg" role="status"></p>
-</dialog>
-
-<script>
-  const $ = id => document.getElementById(id);
-  const bk = $('bk'), bkForm = $('bk-form'), pay = $('bk-pay'), msg = $('bk-msg');
-  const demo = !BOOKING_URL && location.protocol === 'file:'; // mở file trên máy để xem thử
-  const esc = v => String(v).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-  const bkLine = (k, v, copy) => `<div class="row2"><span>${k}</span><span><b>${esc(v)}</b>${copy ? `<button type="button" class="copy" data-copy="${esc(v)}">Chép</button>` : ''}</span></div>`;
-  let timer, fee = 0;
-
-  async function loadSlots() {
-    const d = demo ? { minutes: 45, slots: [
-      { id: 1, label: '09/01/2027 09:00', fee: 100000, free: true }, { id: 2, label: '09/01/2027 10:00', fee: 100000, free: false },
-      { id: 3, label: '16/01/2027 09:00', fee: 100000, free: true }] } : await (await fetch(BOOKING_URL)).json();
-        const open = d.slots.filter(x => x.free);
-    const month = open[0]?.label.slice(3, 10); // tháng gần nhất còn giờ
-    const list = open.filter(x => x.label.slice(3, 10) === month).slice(0, 10);
-    fee = list[0]?.fee || 0; // cùng tháng thì cùng giá
-    $('bk-info').innerHTML = `${d.minutes} phút, ${fee ? `phí <b>${fee.toLocaleString('vi-VN')}đ</b>` : 'online qua Google Meet'}`;
-    $('bk-slots').innerHTML = list.length ? `<b>Còn ${list.length} giờ trống trong tháng ${month.slice(0, 2)}</b><div class="times">` + list.map(x => {
-      const [day, time] = x.label.split(' '), [dd, mm, yy] = day.split('/');
-      const wd = new Date(yy, mm - 1, dd).toLocaleDateString('vi-VN', { weekday: 'short' });
-      return `<label><input type="radio" name="slot" value="${x.id}" data-when="${wd} ${day}, ${time}" required><span><small>${wd} ${dd}/${mm}</small><b>${time}</b></span></label>`;
-    }).join('') + '</div>' : '';
-    msg.textContent = demo ? 'Bản xem thử, dữ liệu mẫu.' : list.length ? '' : 'Chưa có giờ trống, bạn quay lại sau nhé.';
-    bk.querySelector('.go').disabled = !list.length;
-  }
-
-  function openBooking() {
-    clearInterval(timer);
-    bkForm.reset(); bkForm.hidden = false; pay.hidden = true;
-    $('bk-slots').innerHTML = ''; msg.textContent = 'Đang tải lịch...';
-    bk.showModal();
-    loadSlots().catch(() => msg.textContent = 'Chưa tải được lịch, bạn đóng rồi mở lại nhé.');
-  }
-
-  bkForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = bkForm.querySelector('.go'), data = Object.fromEntries(new FormData(bkForm));
-    let when = bkForm.querySelector('[name=slot]:checked').dataset.when;
-    btn.disabled = true; msg.textContent = 'Đang giữ chỗ...';
-    try {
-      const d = demo ? { code: 'DC481260', bank: 'TPBank', account: '0000000000', owner: 'TEN CHU TK', fee, until: '(mẫu)' }
-        : await (await fetch(BOOKING_URL, { method: 'POST', body: JSON.stringify(data) })).json();
-      if (d.error) { await loadSlots(); msg.textContent = d.error; return; }
-      if (d.resumed) when = d.when;
-      pay.innerHTML = `${d.resumed ? `<p class="box">Email này đang giữ giờ <b>${esc(when)}</b>, đây là mã thanh toán của giờ đó.</p>` : ''}<div style="text-align:center">Đã giữ chỗ<h3>Chuyển khoản nhé</h3><span class="code">${d.code}</span><p>● Đang chờ chuyển khoản.</p></div>
-        <img src="https://img.vietqr.io/image/${d.bank}-${d.account}-compact2.png?amount=${d.fee}&addInfo=${d.code}&accountName=${encodeURIComponent(d.owner)}" alt="Mã QR chuyển khoản">
-        <div class="box">${bkLine('Ngân hàng', d.bank)}${bkLine('Số tài khoản', d.account, 1)}${bkLine('Chủ tài khoản', d.owner)}${bkLine('Số tiền', d.fee.toLocaleString('vi-VN') + 'đ')}${bkLine('Nội dung', d.code, 1)}</div>
-        <p>${esc(when)}. Chỗ đang được giữ cho bạn. Mình kiểm tra đã nhận tiền rồi sẽ gửi email xác nhận kèm link Google Meet. Chưa thấy mail thì bạn xem thử mục Spam nhé.</p>
-        <p>Cần đổi giờ? <a href="${LINKEDIN}" target="_blank" rel="noopener" style="color:#ffd166">Nhắn mình qua LinkedIn</a>.</p>`;
-      bkForm.hidden = true; pay.hidden = false; msg.textContent = ''; bk.scrollTop = 0;
-      if (!demo) timer = setInterval(async () => {
-        const r = await fetch(`${BOOKING_URL}?code=${d.code}`).then(x => x.json()).catch(() => ({}));
-        if (!r.paid) return;
-        clearInterval(timer);
-        pay.innerHTML = '<h3>Đã chốt lịch</h3><p>Bạn kiểm tra email xác nhận kèm link Google Meet nhé.</p>';
-      }, 20000);
-    } catch { msg.textContent = 'Có lỗi khi gửi, bạn thử lại nhé.'; }
-    finally { btn.disabled = false; }
-  });
-  pay.addEventListener('click', e => {
-    const b = e.target.closest('[data-copy]');
-    if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => b.textContent = 'Đã chép');
-  });
-  bk.querySelector('.x').addEventListener('click', () => bk.close());
-  bk.addEventListener('close', () => clearInterval(timer));
-</script>
 </body>
-  </html>
+</html>
